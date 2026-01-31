@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./output.css" />
+    <script
+      src="https://kit.fontawesome.com/dcf54433cd.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+      <div id="load" class="flex hidden flex-col bg-transparent items-center justify-center h-dvh ">
+          <div class="border-r-2 border-black border-t-2 w-[50px] h-[50px] rounded-full animate-spin">
+          </div>
+          <p class="animate-pulse">Loading...</p>
+      </div>
+      <div class="bg-blue-300 min-h-lvh flex flex-col items-center" id="bg-container">
+      <div
+        class="hidden flex z-10 h-lvh justify-center items-center absolute rounded-md"
+        id="dialogBox"
+      >
+        <div
+          class="h-1/6 w-[300px] max-w-[500px] flex flex-col bg-white rounded-md p-4"
+        >
+          <p class="font-mono text-xl">Do you Confirm?</p>
+          <div
+            class="dialog-btn-container grow flex flex-row-reverse gap-2 items-end"
+          >
+            <button
+              id="continueBtn"
+              class="bg-green-400 p-2 rounded-md text-white"
+            >
+              Continue
+            </button>
+            <button
+              id="cancelBtn"
+              class="bg-gray-400 p-2 rounded-md text-white"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav
+        class="lg:overflow-y-auto flex items-center justify-around lg:justify-between px-2 bg-blue-400 h-16 w-full sticky top-0"
+        id="navBar"
+      >
+        <div class="flex-shrink w-1/4">
+          <h1
+            class="text-xl font-bold font-mono space tracking-[1px] md:tracking-[5px]"
+          >
+            Expense Tracker
+          </h1>
+        </div>
+        <div class="lg:hidden">
+          <div class="cursor-pointer" id="menuBar">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </div>
+          <div class="cursor-pointer hidden" id="cancelBar">
+            <i class="fa-solid fa-x text-xl"></i>
+          </div>
+        </div>
+        <div
+          id="menuContent"
+          class="hidden lg:hidden h-dvh fixed left-0 overflow-auto font-mono gap-[20px] flex flex-col justify-between w-7/12 absolute z-20 p-4 bg-blue-100 top-0 left-0"
+        >
+          <div class="w-full overflow-x-auto">
+            <h1>Hello,</h1>
+            <p class="px-3 text-xl name">Vedanth</p>
+          </div>
+          <div class="">
+            <p class="text-2xl text-green-400">Income</p>
+            <span class="">₹</span>
+            <p class="income text-xl inline">0</p>
+          </div>
+          <div>
+            <p class="text-2xl text-red-400">Expense</p>
+            <span class="">₹</span>
+            <p class="expense text-xl inline">0</p>
+          </div>
+          <div>
+            <p class="text-2xl text-orange-400">Net Profit</p>
+            <span class="">₹</span>
+            <p class="profit text-xl inline">0</p>
+          </div>
+          <div class="grow flex items-end ">
+            <button
+              class="logout text-white p-2 w-[120px] rounded-md bg-red-400"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+        <div
+          id="menuContentLg"
+          class="border-l-2 overflow-x-auto grow text-[15px] hidden lg:flex items-center flex-row-reverse gap-10"
+        >
+          <div class="text-right w-[100px] shrink-0 order-4">
+            <h1>Hello,</h1>
+            <p class="px-3 font-semibold name">Vedanth</p>
+          </div>
+          <div class="w-[100px] shrink-0 order-3">
+            <p class="text-green-400">Income</p>
+            <span class="">₹</span>
+            <p class="font-semibold inline-block income">0</p>
+          </div>
+          <div class="w-[100px] shrink-0 order-2">
+            <p class="text-red-400">Expense</p>
+            <span class="">₹</span>
+            <p class="font-semibold inline-block expense">0</p>
+          </div>
+          <div class="w-[100px] shrink-0 order-1">
+            <p class="text-orange-400">Net Profit</p>
+            <span class="">₹</span>
+            <p class="font-semibold inline-block profit">0</p>
+          </div>
+          <div class="flex w-[200px] shrink-0 items-end order-0">
+            <button
+              class="logout text-white p-2 w-[120px] rounded-md bg-red-400"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+      <div class="px-5 my-3 w-full" id="expenseContainer">
+        <form
+          class="w-full flex flex-col items-center gap-3 border-b-2 p-5"
+          id="form"
+        >
+          <input
+            type="text"
+            class="md:w-7/12 p-2 rounded-md outline-none pl-4 w-full"
+            id="expenseInput"
+            placeholder="Amount"
+            maxlength="10"
+            required
+          />
+          <div class="w-full md:w-7/12 flex flex-row gap-3 flex-wrap">
+            <select
+              id="type"
+              class="w-[200px] p-2 outline-none rounded-md font-light grow"
+            >
+              <option value="" selected disabled>Select Source</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select
+              id="category"
+              class="w-[200px] p-2 outline-none rounded-md font-light grow"
+            >
+              <option value="" selected disabled>Select Category</option>
+              <option value="food">Food</option>
+              <option value="travel">Travel</option>
+              <option value="Bills">Bills</option>
+              <option value="study">Study</option>
+              <option value="fun">Fun</option>
+              <option value="other">Others</option>
+            </select>
+            <input
+              id="date"
+              type="date"
+              class="p-2 rounded-md font-light outline-none w-[200px] grow"
+              required
+            />
+            <input
+              id="otherInput"
+              placeholder="Enter other"
+              type="text"
+              class="w-full p-2 outline-none rounded-md font-light hidden"
+            />
+            <p id="otherErr" class="text-red-500 text-sm hidden">Required*</p>
+          </div>
+          <input
+            id="note"
+            placeholder="Note (optional)"
+            type="text"
+            class="w-full md:w-7/12 p-2 outline-none rounded-md font-light"
+          />
+          <div class="w-full md:w-7/12 md:text-right text-gray-100 font-bold">
+            <button
+              id="addBtn"
+              type="submit"
+              class="bg-orange-300 p-2 w-full my-2 md:w-fit rounded-md"
+            >
+              Add Transaction
+            </button>
+            <button
+              type="reset"
+              class="bg-red-300 p-2 w-full md:w-fit rounded-md"
+            >
+              Clear
+              <form></form>
+            </button>
+          </div>
+        </form>
+        <div>
+          <div>
+            <button id="filterBy" class="bg-blue-700 p-2 w-[120px] text-white border-0 rounded-md">Filter By</button>
+          </div>
+          
+          <div id="filterContainer" class="absolute flex justify-center items-center top-20  z-10 w-full h-full">
+            <div class="flex flex-col p-3 bg-white w-1/2 h-1/2 border-2 shadow-2xl rounded-md">
+              <div class="self-end">
+                <i class="fa-solid fa-x text-xl cursor-pointer" id="filterCancel"></i>
+              </div>
+            </div>
+          </div>
+          </div>
+          <ul
+            id="listContainer"
+            type="none"
+            class=" my-3 flex flex-row flex-wrap gap-2 justify-center ">
+             <!-- <li 
+              class="w-full md:w-1/2 lg:w-1/4 bg-white p-3 rounded-md flex flex-row items-center overflow-x-auto gap-4"
+            >
+              <div>
+                <p id="amountDisplay" class="text-2xl inline">25 ₹</p>
+                <p id="typeDisplay" class="text-green-500 font-bold">Income</p>
+              </div>
+              <div class="flex grow justify-end gap-4">
+                <div class="">
+                  <button class="text-white bg-gray-400 p-2 rounded-md" id="detailsBtn">
+                    Details
+                  </button>
+                </div>
+                <div class="">
+                  <button class="text-white bg-red-400 p-2 rounded-md" id="deleteBtn">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </li>  -->
+          </ul>
+        </div>
+      </div>
+      <div class="flex absolute z-10 justify-center items-center h-full w-full" id="detailsDialog">
+        <div
+          class="w-3/4 md:w-1/2 lg:w-1/4 h-[250px] overflow-auto flex flex-col  bg-white border-2 p-4 rounded-md"
+        >
+          <h1 class="font-mono tracking-[3px] font-bold">Details</h1>
+          <div class="flex flex-col gap-4">
+            <div class="flex justify-between">
+                <p class="text-xl">ID: <small class="" id="transId">568</small></p>
+                <p class="Date self-end  text-xl">Date: <small class="" id="dateDisplay">29-01-2025</small></p>
+            </div>
+              <p class="text-orange-400  text-xl">
+                Descirption: <small id="descDisplay" class="block max-w-full break-words text-black text-wrap"></small>
+              </p>
+              <div class="">
+                <p class="text-blue-400 text-xl mr-4">
+                  Category:
+                  <small id="categoryDisplay" class="block text-black">Fun</small>
+                </p>
+              </div>
+          </div>
+          <div class="grow flex justify-end items-end">
+            <button class="bg-gray-400 p-2 rounded-md text-white" id="detailsCloseBtn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./srcipt.js"></script>
+  </body>
+</html>
