@@ -279,4 +279,6 @@ const filterCancel = document.getElementById('filterCancel');
 filterBy.addEventListener('click', ()=>{
   filterContainer.classList.toggle("hidden");
 })
-filterCancel.addE
+filterCancel.addEventListener('click', ()=>{
+  //need to implemented
+})
